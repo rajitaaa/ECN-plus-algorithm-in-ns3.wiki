@@ -6,3 +6,10 @@
 * Suitable literature and papers for ECN found.
 * Understanding of the ECN algorithm and its working in ns-3.
 
+## **Week 2: 8th October 2018 - 15th October 2018**
+* Suitable literature and papers for Congestion control and ECN+ found.
+* Understanding the key differences between ECN and ECN+ algorithms.
+
+## **Week 3: 16th October 2018 - 23rd October 2018**
+* Meeting up with mentors to get detailed understanding about the project.
+* Reading and understanding the ECN code in ns-3.
