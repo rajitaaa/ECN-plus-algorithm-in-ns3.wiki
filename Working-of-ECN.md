@@ -1,4 +1,4 @@
-## **Introduction to ECN: **
+##  **Introduction to ECN:**
 * End-to-end notification of network congestion without dropping packets.
 * Can be used only between two ECN-enabled endpoints.
 * Underlying network infrastructure should support it.
@@ -19,7 +19,7 @@ TCP supports ECN using three flags in the TCP header.
 * The second bit are used to echo back the congestion indication (i.e. signal the sender to reduce the amount of information it sends) and called the ECN-Echo bit.
 * The third bit is to acknowledge that the congestion-indication echoing was received and known as the Congestion Window Reduced (CWR) bit. 
 
-**## ECN and TCP control packets**
+## **ECN and TCP control packets**
 Since the Transmission Control Protocol (TCP) does not perform congestion control on control packets (pure ACKs, SYN, FIN segments), control packets are usually not marked as ECN-capable. 
 
 
