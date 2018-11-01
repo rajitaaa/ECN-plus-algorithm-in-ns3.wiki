@@ -1,4 +1,4 @@
-## **Drawbacks of ECN **
+## Drawbacks of ECN 
 Absence of ECN indications in TCP control packets can dramatically hinder system performance. Applying ECN to TCP
 SYN ACK packets can significantly improve system performance without introducing any novel security or stability side-effects.
 
