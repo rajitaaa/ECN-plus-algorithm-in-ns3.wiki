@@ -8,10 +8,10 @@
 
 ## **Operation of ECN with IP**
 ECN uses the two least significant (right-most) bits of the DiffServ field in the IPv4 or IPv6 header to encode four different code points:
-      00 – Non ECN-Capable Transport, Non-ECT
-      10 – ECN Capable Transport, ECT(0)
-      01 – ECN Capable Transport, ECT(1)
-      11 – Congestion Encountered, CE.
+* 00 – Non ECN-Capable Transport, Non-ECT
+* 10 – ECN Capable Transport, ECT(0)
+* 01 – ECN Capable Transport, ECT(1)
+* 11 – Congestion Encountered, CE.
 
 ## **Operation of ECN with TCP**
 TCP supports ECN using three flags in the TCP header. 
