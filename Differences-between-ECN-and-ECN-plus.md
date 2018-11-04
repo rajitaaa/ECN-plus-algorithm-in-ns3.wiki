@@ -4,7 +4,7 @@ SYN-ACK packets can significantly improve system performance without introducing
 
 ## **ECN+**
 The main difference between ECN and ECN+ is that ECN+ allows endpoints to set the ECT bit in the IP header of
-**SYN-ACK packets and not TCP SYN packet.** 
+**SYN-ACK packets and not SYN packet.** 
 
 ## **Why not TCP SYN and why TCP SYN-ACK?**
 1. There is no guarantee that the other endpoint (web server in our scenario) is ECN-capable, or that it would be able to understand and react if the ECN/CE bits were set by a congested router. 
