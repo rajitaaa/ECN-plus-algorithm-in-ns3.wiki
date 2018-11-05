@@ -18,6 +18,6 @@
 
 ## **Week 4: 24th October 2018 - 31st October 2018**
 * Clearing all doubts about the topic by discussion with mentors and instructors.
-* Making the state diagrams for ECN and ECN+ representing the differences between them.
+* Making the state and flow diagrams for ECN and ECN+ representing the differences between them.
 
 
