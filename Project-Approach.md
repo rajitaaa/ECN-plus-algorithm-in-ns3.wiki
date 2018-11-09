@@ -1,5 +1,5 @@
 ## To mark the IP header in SYN-ACK packets:
-Create a boolean variable hasEct whhich is false by default.
+Created a boolean variable hasEct whhich is false by default.
 Created boolean variables to check if a packet has SYN, ACK and ECE bits set.
 
 If a packet is SYN-ACK and ECN-capable: Set hasEct = true.
@@ -8,10 +8,11 @@ Call the function AddSocketTags(packet, hasEct) which is responsible for setting
 
 If hasEct is false, it works like normal ECN and sets IP bits in data packets if both sender and receiver are ECN-capable.
 
-If hasEct is true (SYN-ACK), IP bits(ECT) will be marked in the IP header before sending the SYN-ACK packet and prevent the dropping of SYN-ACK.
+If hasEct is true (SYN-ACK packet), IP bits(ECT) will be marked in the IP header before sending the SYN-ACK packet and prevent the dropping of SYN-ACK.
 
 For validation of the above steps:
 We tested the code using some existing topologies in ns-3 and saved the pcap file. We found out the the ECT bits in the IP header of the SYN-ACK packets were marked successfully.
+
 ![](https://github.com/rajitaaa/ECN-plus-algorithm-in-ns3/blob/master/images/pcap-screenshot.png)
 
 
