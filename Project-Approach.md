@@ -1,7 +1,7 @@
 ## To mark the IP header in SYN-ACK packets:
 In AddSocketTags function,present in tcp-socket-base.h,created a boolean variable hasEct whhich is false by default.
 
-`void AddSocketTags (const Ptr<Packet> &p,bool hasEct=false) const;`
+           void AddSocketTags (const Ptr<Packet> &p,bool hasEct=false) const;
 
 In tcp-socket-base.cc,created boolean variables to check if a packet has SYN, ACK and ECE bits set.
 
@@ -12,6 +12,17 @@ Call the function AddSocketTags(packet, hasEct) which is responsible for setting
 If hasEct is false, it works like normal ECN and sets IP bits in data packets if both sender and receiver are ECN-capable.
 
 If hasEct is true (SYN-ACK packet), IP bits(ECT) will be marked in the IP header before sending the SYN-ACK packet and prevent the dropping of SYN-ACK.
+
+                       if (hasSyn & hasAck & hasEce)
+                          {
+                            m_tcb->m_ecnState = TcpSocketState::ECN_IDLE;  
+                            AddSocketTags (p,true);
+                           } 
+
+                       else
+                         {
+                           AddSocketTags (p,false);
+                          }
 
 For validation of the above steps:
 We tested the code using some existing topologies in ns-3 and saved the pcap file. We found out the the ECT bits in the IP header of the SYN-ACK packets were marked successfully. (set to 10)
