@@ -2,7 +2,7 @@
 
 **STEP 1**: Sender to Receiver SYN transmission :
  
-              * In TCP Header,CWR=ECE=1
+              * In TCP Header,CWR=1,ECE=1
               * In IP Header,ECT AND CE bits:00
 
 **STEP 2**: Receiver receives SYN packet,and understands that sender is ECN capable.
@@ -14,7 +14,7 @@
 
 **STEP 4**: If congestion  at router:
 
-                     Router sets IP Bits to 11
+                     Router sets IP Bits to 11 (CE Bit is set to 1)
                  else
                      IP bits=01 or 10  (remains same)
 
