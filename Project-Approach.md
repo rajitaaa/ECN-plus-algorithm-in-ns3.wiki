@@ -1,6 +1,9 @@
 ## To mark the IP header in SYN-ACK packets:
-Created a boolean variable hasEct whhich is false by default.
-Created boolean variables to check if a packet has SYN, ACK and ECE bits set.
+In AddSocketTags function,present in tcp-socket-base.h,created a boolean variable hasEct whhich is false by default.
+
+`void AddSocketTags (const Ptr<Packet> &p,bool hasEct=false) const;`
+
+In tcp-socket-base.cc,created boolean variables to check if a packet has SYN, ACK and ECE bits set.
 
 If a packet is SYN-ACK and ECN-capable: Set hasEct = true.
 
