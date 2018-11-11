@@ -13,11 +13,11 @@ If hasEct is false, it works like normal ECN and sets IP bits in data packets if
 
 If hasEct is true (SYN-ACK packet), IP bits(ECT) will be marked in the IP header before sending the SYN-ACK packet and prevent the dropping of SYN-ACK.
 
-if (hasSyn & hasAck & hasEce)
-               {
+               if (hasSyn & hasAck & hasEce)
+                {
                    m_tcb->m_ecnState = TcpSocketState::ECN_IDLE;  
                    AddSocketTags (p,true);
-               } 
+                } 
 
                else
                {
@@ -25,7 +25,8 @@ if (hasSyn & hasAck & hasEce)
                }
 
 
-Whenever a SYN-ACK packet received is marked with congestion,
+## Whenever a SYN-ACK packet received is marked with congestion:
+
 Reduce cwnd of sender and send the next packet marking the ECE bit.
 
 CASE 1:
@@ -40,7 +41,8 @@ Data has to be downloaded:
 
 So in both cases, we can safely reduce the cwnd of the sender.
 
-For validation of the above steps:
+## For validation of the above steps:
+
 We tested the code using some existing topologies in ns-3 and saved the pcap file. We found out the the ECT bits in the IP header of the SYN-ACK packets were marked successfully. (set to 10)
 
 ![](https://github.com/rajitaaa/ECN-plus-algorithm-in-ns3/blob/master/images/pcap-screenshot.png)
